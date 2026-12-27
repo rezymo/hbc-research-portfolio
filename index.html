@@ -1,2313 +1,2794 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
 <title>Reza Moradi | Research Portfolio | TU Delft 4169</title>
 
 <meta name="description"
-content="Research portfolio of Reza Moradi for the PhD position in Multi-Agent Systems for Human-Building Coordination at TU Delft.">
+      content="Research portfolio of Reza Moradi for the PhD position in Multi-Agent Systems for Human-Building Coordination at TU Delft.">
+
+<meta name="author" content="Reza Moradi">
 
 <meta name="theme-color" content="#071827">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23091f32'/%3E%3Cpath d='M6 22 20 29 34 22M6 15 20 8 34 15 20 22Z' stroke='%2377edd9' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="canonical"
+      href="https://rezymo.github.io/hbc-research-portfolio/">
+
+<link rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23071827'/%3E%3Cpath d='M10 24L32 12L54 24L32 36Z M10 33L32 45L54 33 M10 42L32 54L54 42' stroke='%2379EED7' fill='none' stroke-width='3'/%3E%3C/svg%3E">
 
 <style>
 
-:root{
-    --navy:#071827;
-    --navy-light:#12364d;
-    --teal:#007b79;
-    --mint:#79eed7;
-    --ink:#173247;
-    --muted:#456276;
-    --border:#c8dce7;
-    --paper:#f5fafc;
+/* ========================================
+   DESIGN SYSTEM
+======================================== */
+
+:root {
+    --navy: #071827;
+    --navy-light: #103449;
+    --deep: #061521;
+
+    --mint: #85eed9;
+    --teal: #087c79;
+    --teal-dark: #075e61;
+
+    --ink: #142f43;
+    --text: #294357;
+    --muted: #526b7a;
+
+    --paper: #ffffff;
+    --soft: #f2f8fa;
+    --line: #d3e2e8;
+
+    --radius: 22px;
+    --width: 1220px;
+
+    --shadow:
+        0 15px 44px rgba(0, 15, 30, 0.13);
 }
 
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
-    scroll-padding-top:100px;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 105px;
 }
 
-body{
-    margin:0;
-    color:var(--ink);
-    font-family:"Segoe UI",Ubuntu,Arial,sans-serif;
-    font-size:17px;
-    line-height:1.75;
-    background-color:#071827;
+body {
+    margin: 0;
+    color: var(--text);
+
+    font-family:
+        "Segoe UI",
+        "Inter",
+        "Roboto",
+        "Noto Sans",
+        Arial,
+        sans-serif;
+
+    font-size: 17px;
+    line-height: 1.75;
+
+    background-color: var(--navy);
+
     background-image:
+        radial-gradient(
+            ellipse at 90% 12%,
+            rgba(13, 144, 153, 0.21),
+            transparent 47%
+        ),
+        radial-gradient(
+            ellipse at 4% 72%,
+            rgba(24, 107, 138, 0.19),
+            transparent 45%
+        ),
         linear-gradient(
-            rgba(116,203,222,.065) 1px,
+            rgba(121, 218, 227, 0.045) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(116,203,222,.065) 1px,
+            rgba(121, 218, 227, 0.045) 1px,
             transparent 1px
-        ),
-        radial-gradient(
-            ellipse at 5% 10%,
-            #14536a 0%,
-            transparent 47%
-        ),
-        radial-gradient(
-            ellipse at 95% 70%,
-            #154659 0%,
-            transparent 50%
-        ),
-        linear-gradient(
-            135deg,
-            #061522,
-            #0d293e
         );
 
     background-size:
-        48px 48px,
-        48px 48px,
-        cover,
-        cover,
-        cover;
+        auto,
+        auto,
+        46px 46px,
+        46px 46px;
 
-    background-attachment:fixed;
+    background-attachment: fixed;
 }
 
-a{
-    color:#006d71;
-    text-decoration:none;
-    font-weight:600;
-    transition:color .2s, background-color .2s;
+::selection {
+    background: #a6eee0;
+    color: #092537;
 }
 
-a:hover{
-    color:#00559b;
-    text-decoration:underline;
-    text-underline-offset:4px;
+a {
+    color: var(--teal-dark);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+a:hover {
+    color: #004b50;
 }
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible{
-    outline:3px solid #e8a533;
-    outline-offset:5px;
+[tabindex]:focus-visible {
+    outline: 3px solid #e6a534;
+    outline-offset: 5px;
 }
 
-.container{
-    width:min(1160px,92%);
-    margin:0 auto;
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
 }
 
-/* JUSTIFIED TEXT */
-
-p,
-td,
-dd,
-tbody th,
-.justified{
-    text-align:justify !important;
-    text-align-last:left !important;
-    text-justify:inter-word;
-    hyphens:auto;
-    -webkit-hyphens:auto;
-    overflow-wrap:break-word;
+h1,
+h2,
+h3 {
+    color: var(--ink);
 }
 
-td a{
-    overflow-wrap:anywhere;
-    hyphens:none;
+p {
+    margin-bottom: 1.2em;
+
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+
+    hyphens: none;
+    overflow-wrap: break-word;
 }
 
-h1,h2,h3,h4,
-nav,
-thead th,
-.contact,
-.subtitle,
-.eyebrow,
-footer{
-    text-align:left;
-    hyphens:none;
+p:last-child {
+    margin-bottom: 0;
 }
 
-/* HEADER */
+svg {
+    display: block;
+}
 
-.hero{
-    position:relative;
-    overflow:hidden;
-    padding:70px 0 62px;
+.container {
+    width: min(var(--width), 91%);
+    margin-inline: auto;
+}
+
+.icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    z-index: 999;
+
+    padding: 12px 20px;
+    background: white;
+    color: var(--ink);
+}
+
+.skip-link:focus {
+    top: 20px;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    border-bottom:
+        1px solid rgba(126, 238, 216, 0.22);
+
     background:
         radial-gradient(
-            circle at 78% 45%,
-            rgba(20,152,165,.32),
-            transparent 40%
+            circle at 79% 45%,
+            rgba(22, 169, 169, 0.22),
+            transparent 37%
         ),
         linear-gradient(
-            120deg,
-            #051522 0%,
-            #0b2b42 55%,
-            #0c3549 100%
+            115deg,
+            #061522 0%,
+            #0a263b 55%,
+            #0c3c4c 100%
         );
-    border-bottom:1px solid rgba(128,235,222,.25);
 }
 
-.hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
     background-image:
         radial-gradient(
-            rgba(145,223,236,.18) 1px,
+            rgba(166, 231, 236, 0.17) 1px,
             transparent 1px
         );
-    background-size:23px 23px;
-    pointer-events:none;
+
+    background-size: 26px 26px;
+    opacity: 0.7;
+    pointer-events: none;
 }
 
-.hero::after{
-    content:"";
-    position:absolute;
-    width:560px;
-    height:560px;
-    border-radius:50%;
-    border:1px solid rgba(128,235,222,.12);
-    right:-90px;
-    top:-130px;
+.hero::after {
+    content: "";
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    top: -200px;
+    right: -120px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(132, 235, 217, 0.09);
+
     box-shadow:
-        0 0 0 45px rgba(128,235,222,.025),
-        0 0 0 90px rgba(128,235,222,.02),
-        0 0 0 135px rgba(128,235,222,.015);
-    pointer-events:none;
+        0 0 0 70px rgba(140, 230, 220, 0.018),
+        0 0 0 140px rgba(140, 230, 220, 0.012);
+
+    pointer-events: none;
 }
 
-.hero-layout{
-    position:relative;
-    z-index:1;
-    display:grid;
-    grid-template-columns:1.15fr 1fr;
-    align-items:center;
-    gap:30px;
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 0.9fr);
+
+    align-items: center;
+    gap: 48px;
+
+    padding-block: 78px 70px;
 }
 
-.eyebrow{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-size:13px;
-    font-weight:650;
-    letter-spacing:2.4px;
-    color:var(--mint);
-    text-transform:uppercase;
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: var(--mint);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    margin-bottom: 22px;
 }
 
-.eyebrow::before{
-    content:"";
-    width:30px;
-    height:2px;
-    background:var(--mint);
+.eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 2px;
+    background: var(--mint);
 }
 
-h1{
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(48px,6.6vw,88px);
-    font-weight:400;
-    letter-spacing:-3px;
-    line-height:1.1;
-    margin:22px 0;
-    color:#ffffff;
+.hero h1 {
+    margin: 0 0 24px;
+
+    color: #ffffff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(52px, 6.7vw, 94px);
+    line-height: 1.06;
+
+    font-weight: 400;
+    letter-spacing: -3px;
 }
 
-.subtitle{
-    color:#d5e9f4;
-    font-size:clamp(20px,2.1vw,27px);
-    font-weight:400;
-    line-height:1.5;
-    max-width:620px;
+.hero-title {
+    color: #e2f0f7;
+
+    font-size: clamp(22px, 2.45vw, 32px);
+    line-height: 1.5;
+
+    font-weight: 400;
+    margin-bottom: 12px;
 }
 
-.institution{
-    color:#91c9d6;
-    margin-top:12px;
-    font-size:16px;
-    letter-spacing:.3px;
+.hero-institution {
+    color: #a4cbd7;
+    font-size: 18px;
+
+    margin-bottom: 32px;
 }
 
-.contact{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:30px;
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
 }
 
-.contact a{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    padding:10px 19px;
-    color:#e7f8fb;
-    font-size:15px;
-    border:1px solid rgba(169,221,233,.35);
-    border-radius:9px;
-    background:rgba(7,25,40,.35);
-    transition:all .22s ease;
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 21px;
+
+    border:
+        1px solid rgba(193, 232, 240, 0.32);
+
+    border-radius: 10px;
+
+    background: rgba(3, 21, 33, 0.29);
+    color: #eef7fa;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.contact a:first-child{
-    background:#87edd9;
-    color:#073244;
-    border-color:#87edd9;
+.hero-button:hover {
+    background: rgba(121, 238, 215, 0.13);
+    border-color: var(--mint);
+    color: var(--mint);
 }
 
-.contact a:hover{
-    transform:translateY(-3px);
-    background:#ffffff;
-    color:#0a3544;
-    text-decoration:none;
+.hero-button.primary {
+    background: var(--mint);
+    color: #082b36;
+    border-color: var(--mint);
 }
 
-.icon{
-    width:20px;
-    height:20px;
-    flex-shrink:0;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
+.hero-button.primary:hover {
+    background: #aaf8e8;
+    color: #062a39;
 }
 
-.hero-art{
-    width:100%;
-    max-width:490px;
-    margin:auto;
-    display:block;
+.hero-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
 }
 
-.node{
-    animation:pulse 4s ease-in-out infinite;
-    transform-box:fill-box;
-    transform-origin:center;
+.hero-illustration svg {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
 }
 
-.node:nth-of-type(even){
-    animation-delay:1.5s;
-}
+/* ========================================
+   NAVIGATION
+======================================== */
 
-@keyframes pulse{
-    0%,100%{
-        opacity:.75;
-        transform:scale(.92);
-    }
-    50%{
-        opacity:1;
-        transform:scale(1.13);
-    }
-}
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 20;
 
-/* NAVIGATION */
+    background: rgba(5, 23, 36, 0.97);
+    backdrop-filter: blur(15px);
 
-.navigation{
-    top:0;
-    position:sticky;
-    z-index:20;
-    background:rgba(6,27,43,.96);
-    border-bottom:1px solid rgba(122,221,219,.26);
-    backdrop-filter:blur(16px);
-    box-shadow:0 12px 30px rgba(0,0,0,.15);
-}
+    border-bottom:
+        1px solid rgba(132, 229, 220, 0.2);
 
-.navigation .container{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:8px;
-    padding:12px 0;
-}
-
-.navigation a{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:10px 14px;
-    color:#d8eaf3;
-    border-radius:8px;
-    font-size:14px;
-    font-weight:550;
-    white-space:nowrap;
-}
-
-.navigation a .icon{
-    color:#75daca;
-    width:18px;
-}
-
-.navigation a:hover,
-.navigation a.active{
-    background:rgba(125,235,214,.13);
-    color:#9bffea;
-    text-decoration:none;
-}
-
-/* SECTIONS */
-
-main{
-    padding:8px 0 40px;
-}
-
-section{
-    margin:52px 0;
-    scroll-margin-top:95px;
-}
-
-.section-title{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    margin:0 0 22px;
-}
-
-.section-title h2{
-    margin:0;
-    color:#f0f8fc;
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(28px,3.4vw,40px);
-    font-weight:400;
-    line-height:1.25;
-    letter-spacing:-.7px;
-}
-
-.section-title::after{
-    content:"";
-    height:1px;
-    flex:1;
-    background:linear-gradient(
-        90deg,
-        rgba(113,225,209,.55),
-        transparent
-    );
-}
-
-.number{
-    display:grid;
-    place-items:center;
-    width:43px;
-    height:43px;
-    flex-shrink:0;
-    background:linear-gradient(
-        135deg,
-        #9af4df,
-        #61cbbf
-    );
-    color:#0a3546;
-    font-size:15px;
-    font-weight:750;
-    font-family:monospace;
-    border-radius:12px;
-    box-shadow:0 4px 15px rgba(23,190,174,.15);
-}
-
-.panel{
-    overflow:hidden;
-    border-radius:18px;
-    border:1px solid rgba(165,213,225,.8);
-    background:linear-gradient(
-        125deg,
-        #f4fbfc,
-        #e6f1f8
-    );
     box-shadow:
-        0 15px 40px rgba(0,13,28,.23),
-        inset 0 1px 0 rgba(255,255,255,.7);
+        0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* PROFILE */
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-.profile-grid{
-    display:grid;
-    grid-template-columns:260px minmax(0,1fr);
-    margin:0;
-    padding:12px 32px;
+    gap: 20px;
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #326072 #071827;
 }
 
-.profile-grid dt,
-.profile-grid dd{
-    padding:20px 0;
-    margin:0;
-    border-bottom:1px solid #c9dce6;
+.nav-inner a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 20px 4px;
+
+    color: #d8e6ed;
+
+    white-space: nowrap;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-bottom: 3px solid transparent;
 }
 
-.profile-grid dt{
-    display:flex;
-    align-items:flex-start;
-    gap:12px;
-    color:#075d63;
-    font-weight:650;
-    padding-right:15px;
+.nav-inner a:hover,
+.nav-inner a.active {
+    color: var(--mint);
+    border-bottom-color: var(--mint);
 }
 
-.profile-grid dt .icon{
-    margin-top:5px;
-    color:#087f80;
-    width:22px;
-    height:22px;
+.nav-inner .icon {
+    width: 20px;
+    height: 20px;
+    color: #79d8cb;
 }
 
-.profile-grid dd{
-    color:#17374d;
+/* ========================================
+   MAIN SECTIONS
+======================================== */
+
+main {
+    padding-block: 46px 15px;
 }
 
-.profile-grid dt:last-of-type,
-.profile-grid dd:last-of-type{
-    border-bottom:0;
-}
+.panel {
+    position: relative;
 
-.date-badge{
-    display:inline-block;
-    padding:4px 14px;
-    background:#d0ede8;
-    border:1px solid #a9dcd5;
-    border-radius:7px;
-    color:#075e58;
-    font-weight:650;
-}
+    margin-bottom: 32px;
+    padding: clamp(24px, 4vw, 49px);
 
-/* MOTIVATION */
-
-.motivation{
-    position:relative;
-    padding:34px 42px;
-    border-left:5px solid #55d8bf;
-}
-
-.motivation p{
-    margin:0 0 20px;
-    font-size:18px;
-    line-height:1.95;
-    color:#193a4e;
-}
-
-.motivation p:last-child{
-    margin-bottom:0;
-}
-
-/* INTERACTIVE DEMO */
-
-.demo{
-    margin-top:24px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:45px;
-    align-items:center;
     background:
-        radial-gradient(
-            circle at 100% 0,
-            rgba(34,150,152,.35),
-            transparent 56%
-        ),
         linear-gradient(
-            130deg,
-            #0a273c,
-            #103c4c
+            135deg,
+            #ffffff 0%,
+            #ffffff 75%,
+            #f5fafb 100%
         );
-    padding:36px 40px;
-    border:1px solid #377888;
-    border-radius:18px;
-    box-shadow:0 15px 36px rgba(0,0,0,.18);
-    color:#ffffff;
+
+    border:
+        1px solid rgba(195, 220, 227, 0.85);
+
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
-.demo-label{
-    color:#83f0d7;
-    font-family:monospace;
-    letter-spacing:1.6px;
-    font-size:13px;
-    font-weight:600;
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--line);
 }
 
-.demo h3{
-    font-family:Georgia,serif;
-    font-size:31px;
-    line-height:1.3;
-    font-weight:400;
-    margin:12px 0;
+.section-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    background: #e2f4f1;
+    color: var(--teal);
 }
 
-.demo p{
-    color:#d5e8ef;
-    font-size:16px;
-    line-height:1.8;
+.section-icon .icon {
+    width: 26px;
+    height: 26px;
 }
 
-.demo .note{
-    font-size:13px;
-    color:#b5d5df;
+.section-heading h2 {
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(27px, 3vw, 37px);
+
+    font-weight: 500;
+    line-height: 1.25;
+
+    letter-spacing: -0.5px;
 }
 
-.controls{
-    padding:25px;
-    border-radius:14px;
-    background:rgba(2,20,33,.36);
-    border:1px solid rgba(132,219,224,.22);
+.section-number {
+    margin-left: auto;
+    padding-left: 10px;
+
+    color: #648491;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 16px;
+    letter-spacing: 2px;
 }
 
-.controls label{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    align-items:center;
-    font-weight:600;
-    font-size:16px;
+/* ========================================
+   PROFILE
+======================================== */
+
+.profile {
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, 24%)
+        minmax(0, 1fr);
+
+    margin: 0;
 }
 
-.controls output{
-    color:#91f5dd;
-    font-variant-numeric:tabular-nums;
+.profile dt,
+.profile dd {
+    padding: 17px 0;
+    margin: 0;
+
+    border-bottom: 1px solid #e2ecf0;
 }
 
-.controls input{
-    display:block;
-    width:100%;
-    margin:12px 0 22px;
-    height:22px;
-    accent-color:#75e8d1;
-    cursor:pointer;
+.profile dt {
+    color: var(--ink);
+    font-weight: 650;
+    padding-right: 22px;
 }
 
-.result{
-    border-top:1px solid rgba(164,224,234,.25);
-    padding-top:16px;
+.profile dd {
+    color: var(--text);
+    overflow-wrap: anywhere;
 }
 
-.result-label{
-    color:#c2dfe8;
-    font-size:14px;
+.profile dt:last-of-type,
+.profile dd:last-of-type {
+    border-bottom: none;
 }
 
-.temperature{
-    font-family:Georgia,serif;
-    font-size:42px;
-    color:#92f2db;
-    line-height:1.4;
+.thesis {
+    font-style: italic;
 }
 
-.deviation{
-    color:#d7eaf0;
-    font-size:14px;
+.start-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 5px 13px;
+    border-radius: 7px;
+
+    color: #075d56;
+    background: #e4f5ef;
+
+    font-weight: 600;
 }
 
-button{
-    padding:10px 18px;
-    margin-top:18px;
-    background:transparent;
-    border:1px solid #65bdb9;
-    color:#b4ffed;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:14px;
-    transition:all .2s;
+.start-date .icon {
+    width: 18px;
+    height: 18px;
 }
 
-button:hover{
-    background:#86ecd5;
-    color:#092c3c;
+/* ========================================
+   MOTIVATION
+======================================== */
+
+.motivation-text {
+    max-width: 940px;
+    margin-inline: auto;
+
+    font-size: 18px;
+    line-height: 1.95;
+
+    color: #213e50;
 }
 
-/* TABLES */
-
-.table-wrap{
-    overflow-x:auto;
-    border-radius:18px;
-    box-shadow:0 15px 40px rgba(0,13,28,.23);
-    border:1px solid rgba(156,211,228,.6);
+.motivation-text p {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: none;
 }
 
-table{
-    width:100%;
-    border-collapse:separate;
-    border-spacing:0;
-    table-layout:fixed;
-    background:#f4f9fc;
-    font-size:16px;
-    line-height:1.75;
+.motivation-text p:first-child {
+    border-left: 3px solid #36b4a1;
+    padding-left: 22px;
 }
 
-thead{
-    background:linear-gradient(
-        110deg,
-        #123d56,
-        #135e6b
-    );
+/* ========================================
+   TABLES
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--line);
+    border-radius: 13px;
 }
 
-thead th{
-    color:#ffffff;
-    padding:20px 24px;
-    font-size:15px;
-    font-weight:600;
-    vertical-align:middle;
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-th:first-child{
-    width:26%;
+col.first {
+    width: 26%;
 }
 
-th:nth-child(2){
-    width:47%;
+col.second {
+    width: 48%;
 }
 
-th:last-child{
-    width:27%;
+col.third {
+    width: 26%;
+}
+
+thead {
+    background: #103447;
+    color: #ffffff;
+}
+
+thead th {
+    padding: 19px 20px;
+    text-align: left;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    vertical-align: middle;
 }
 
 tbody th,
-tbody td{
-    padding:21px 24px;
-    vertical-align:top;
-    border-bottom:1px solid #cedfe7;
-    color:#213e50;
+tbody td {
+    padding: 20px;
+
+    vertical-align: top;
+
+    border-bottom:
+        1px solid #dce8ed;
+
+    overflow-wrap: break-word;
+    hyphens: none;
 }
 
-tbody th{
-    color:#113e54;
-    font-weight:650;
+tbody th {
+    color: var(--ink);
+
+    font-weight: 650;
+    text-align: left;
+
+    line-height: 1.6;
 }
 
-tbody td+td{
-    border-left:1px solid rgba(183,207,220,.45);
+tbody td {
+    color: var(--text);
+
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
 }
 
-tbody tr:nth-child(odd){
-    background:#f4f9fc;
+tbody td:last-child {
+    text-align: left;
+
+    font-size: 15px;
+    color: var(--muted);
 }
 
-tbody tr:nth-child(even){
-    background:#e4f0f5;
+tbody tr:nth-child(even) {
+    background: #f2f8fa;
 }
 
-tbody tr{
-    transition:background .2s;
+tbody tr:nth-child(odd) {
+    background: #ffffff;
 }
 
-tbody tr:hover{
-    background:#d5f1eb;
+tbody tr:hover {
+    background: #e8f6f3;
 }
 
-tbody tr:last-child td,
-tbody tr:last-child th{
-    border-bottom:none;
+tbody tr:last-child > * {
+    border-bottom: none;
 }
 
-tbody a{
-    color:#006d72;
-    font-weight:650;
-    text-decoration:underline;
-    text-decoration-color:#8ebfc1;
-    text-underline-offset:4px;
-    text-decoration-thickness:1px;
+tbody a {
+    color: #006c70;
+    font-weight: 600;
+
+    text-decoration-color:
+        rgba(0, 108, 112, 0.38);
 }
 
-tbody a:hover{
-    color:#004c82;
+tbody a:hover {
+    color: #00494e;
+    text-decoration-color: currentColor;
 }
 
-.evidence{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    text-align:left;
-    background:#d4edea;
-    border:1px solid #b2dcd7;
-    color:#065d5c;
-    padding:6px 12px;
-    border-radius:7px;
-    font-size:14px;
-    font-weight:600;
-    text-decoration:none;
-    max-width:100%;
+tbody a::after {
+    content: " ↗";
+    font-size: 0.88em;
 }
 
-.evidence:hover{
-    background:#b9e8e0;
-    color:#063c48;
-    text-decoration:none;
+.evidence {
+    display: inline-block;
+    margin-top: 5px;
 }
 
-.evidence::after{
-    content:"↗";
-    font-size:15px;
+.private {
+    font-size: 14px;
+    color: #576e7d;
 }
 
-.skill-gap{
-    color:#526776;
-    font-size:15px;
-    font-style:italic;
+.year {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 14px;
+    font-weight: 400;
+    color: #5b7788;
 }
 
-/* FOOTER */
+.requirement {
+    display: block;
 
-footer{
-    border-top:1px solid rgba(143,211,225,.3);
-    margin-top:50px;
-    padding:26px 0;
-    color:#b3d1db;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-    font-size:14px;
+    margin-top: 7px;
+    font-weight: 400;
+    font-size: 14px;
+
+    line-height: 1.55;
+    color: #526d7e;
 }
 
-footer a{
-    color:#97efde;
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    color: #aec8d4;
+    padding: 12px 0 50px;
 }
 
-footer a:hover{
-    color:#ffffff;
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    border-top:
+        1px solid rgba(172, 221, 227, 0.22);
+
+    padding-top: 28px;
 }
 
-.footer-links{
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
+.footer-name {
+    color: #f0f8fa;
+    font-weight: 600;
 }
 
-/* MOBILE */
+.footer-subtitle {
+    font-size: 14px;
+    color: #9ab7c6;
+}
 
-@media(max-width:950px){
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
 
-    .navigation .container{
-        overflow-x:auto;
-        justify-content:flex-start;
+.footer-links a {
+    color: var(--mint);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 950px) {
+
+    .hero-content {
+        gap: 20px;
+        padding-block: 60px;
     }
 
-    .navigation a{
-        font-size:13px;
-        padding:9px 10px;
-    }
-
-    .profile-grid{
-        grid-template-columns:215px minmax(0,1fr);
+    .nav-inner {
+        justify-content: flex-start;
+        gap: 28px;
     }
 
     tbody th,
     tbody td,
-    thead th{
-        padding:16px;
+    thead th {
+        padding: 16px;
     }
 
-    .demo{
-        gap:24px;
-        padding:28px;
+    table {
+        font-size: 15px;
     }
 
+    col.first {
+        width: 27%;
+    }
+
+    col.second {
+        width: 46%;
+    }
+
+    col.third {
+        width: 27%;
+    }
 }
 
-@media(max-width:760px){
+@media (max-width: 760px) {
 
-    body{
-        font-size:16px;
-        background-attachment:scroll;
+    body {
+        font-size: 16px;
+        background-attachment: scroll;
     }
 
-    .hero{
-        padding:44px 0 28px;
+    .container {
+        width: 92%;
     }
 
-    .hero-layout{
-        grid-template-columns:1fr;
-        gap:12px;
+    .hero-content {
+        grid-template-columns: 1fr;
+        padding-block: 48px 25px;
     }
 
-    .hero-art{
-        max-width:280px;
-        margin:5px auto;
+    .hero h1 {
+        letter-spacing: -2px;
     }
 
-    h1{
-        font-size:53px;
+    .hero-illustration svg {
+        max-width: 340px;
     }
 
-    .subtitle{
-        font-size:21px;
+    .hero-title {
+        font-size: 23px;
     }
 
-    .eyebrow{
-        font-size:11px;
-        letter-spacing:1.5px;
+    .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
     }
 
-    .contact{
-        gap:8px;
+    .hero-button {
+        font-size: 14px;
+        padding: 10px 15px;
     }
 
-    .contact a{
-        padding:9px 12px;
-        font-size:13px;
+    .nav-inner a {
+        font-size: 14px;
+        padding-block: 17px;
     }
 
-    .contact .icon{
-        width:17px;
-        height:17px;
+    .panel {
+        padding: 23px 19px;
+        border-radius: 17px;
+        margin-bottom: 22px;
     }
 
-    section{
-        margin:36px 0;
+    main {
+        padding-top: 24px;
     }
 
-    .section-title{
-        gap:11px;
+    .section-heading {
+        gap: 12px;
+        margin-bottom: 22px;
     }
 
-    .section-title h2{
-        font-size:29px;
+    .section-icon {
+        width: 41px;
+        height: 41px;
+        border-radius: 11px;
     }
 
-    .number{
-        width:36px;
-        height:36px;
-        border-radius:9px;
+    .section-heading h2 {
+        font-size: 26px;
     }
 
-    .profile-grid{
-        display:block;
-        padding:15px 22px;
+    .section-number {
+        font-size: 13px;
     }
 
-    .profile-grid dt{
-        padding:15px 0 4px;
-        border:0;
+    .profile {
+        display: block;
     }
 
-    .profile-grid dd{
-        padding:0 0 15px;
+    .profile dt {
+        padding: 15px 0 3px;
+        border: none;
     }
 
-    .motivation{
-        padding:24px;
+    .profile dd {
+        padding: 0 0 15px;
     }
 
-    .motivation p{
-        font-size:16px;
-        line-height:1.85;
+    .motivation-text {
+        font-size: 16px;
+        line-height: 1.85;
     }
 
-    .demo{
-        grid-template-columns:1fr;
-        padding:24px;
+    .motivation-text p:first-child {
+        padding-left: 14px;
     }
 
-    .demo h3{
-        font-size:27px;
-    }
-
-    .controls{
-        padding:18px;
-    }
-
-    .table-wrap{
-        border:0;
-        overflow:visible;
-        box-shadow:none;
+    .table-wrapper {
+        overflow: visible;
+        border: none;
     }
 
     table,
     tbody,
     tr,
     tbody th,
-    tbody td{
-        display:block;
-        width:100% !important;
+    tbody td {
+        display: block;
+        width: 100%;
     }
 
-    table{
-        background:transparent;
+    table {
+        table-layout: auto;
     }
 
-    thead{
-        position:absolute;
-        width:1px;
-        height:1px;
-        overflow:hidden;
-        clip-path:inset(100%);
+    colgroup {
+        display: none;
     }
 
-    tbody tr{
-        border-radius:14px;
-        overflow:hidden;
-        margin-bottom:16px;
-        border:1px solid #bfd7df;
-        box-shadow:0 8px 20px rgba(0,0,0,.15);
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
-    tbody th{
-        background:#164c60;
-        color:#ffffff;
-        font-size:17px;
-        padding:16px 20px;
-        border:0;
+    tbody tr {
+        margin-bottom: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
     }
 
-    tbody td{
-        padding:14px 20px;
-        border:0;
-        border-left:none !important;
-    }
-
-    tbody td::before{
-        content:attr(data-label);
-        display:block;
-        font-size:12px;
-        font-weight:700;
-        text-transform:uppercase;
-        letter-spacing:1px;
-        color:#087572;
-        margin-bottom:6px;
-        text-align:left;
-    }
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-    *,
-    *::before,
-    *::after{
-        animation:none !important;
-        transition:none !important;
-        scroll-behavior:auto !important;
-    }
-
-}
-
-/* PRINT */
-
-@media print{
-
-    body{
-        background:white;
-        color:black;
-        font-size:11pt;
-    }
-
-    .navigation,
-    .hero-art,
-    .demo,
-    footer{
-        display:none;
-    }
-
-    .hero{
-        background:white;
-        padding:10px 0;
-    }
-
-    .hero-layout{
-        display:block;
-    }
-
-    h1,
-    .subtitle,
-    .institution,
-    .eyebrow,
-    .section-title h2,
-    .contact a,
-    thead th{
-        color:black !important;
-    }
-
-    .panel,
-    .table-wrap{
-        box-shadow:none;
-    }
-
-    section{
-        margin:22px 0;
-    }
-
-    table{
-        font-size:10pt;
-    }
-
-    tr{
-        break-inside:avoid;
-    }
-
-    .section-title{
-        break-after:avoid;
+    tbody tr:last-child {
+        margin-bottom: 0;
     }
 
     tbody th,
-    tbody td,
-    thead th{
-        padding:8px;
+    tbody td {
+        padding: 13px 15px;
+        border-bottom: none;
     }
 
+    tbody th {
+        background: #e5f2f5;
+        font-size: 16px;
+    }
+
+    tbody td {
+        background: white;
+        font-size: 15px;
+    }
+
+    tbody td:last-child {
+        padding-top: 4px;
+        padding-bottom: 17px;
+    }
+
+    tbody td:last-child::before {
+        content: "Evidence";
+        display: block;
+        margin-bottom: 4px;
+
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+
+        color: var(--teal-dark);
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ========================================
+   PRINT AND PDF
+======================================== */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+        color: #000;
+        font-size: 10pt;
+    }
+
+    .hero {
+        background: white;
+        border-bottom: 1px solid #777;
+    }
+
+    .hero::after,
+    .hero::before,
+    .hero-illustration,
+    .navigation,
+    .section-number,
+    .section-icon,
+    .skip-link {
+        display: none;
+    }
+
+    .hero-content {
+        display: block;
+        padding: 0 0 18px;
+    }
+
+    .hero h1,
+    .hero-title,
+    .hero-institution,
+    .eyebrow,
+    .hero-button,
+    .hero-button.primary {
+        color: #111;
+    }
+
+    .hero h1 {
+        font-size: 30pt;
+    }
+
+    .hero-title {
+        font-size: 15pt;
+    }
+
+    .hero-button,
+    .hero-button.primary {
+        background: none;
+        border: none;
+        padding: 0;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .panel {
+        box-shadow: none;
+        background: white;
+        border: none;
+        padding: 0;
+        margin-top: 24px;
+        margin-bottom: 15px;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+    }
+
+    .section-heading h2 {
+        font-size: 18pt;
+    }
+
+    .motivation-text {
+        font-size: 10pt;
+        line-height: 1.6;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    table {
+        display: table;
+        font-size: 9pt;
+        table-layout: fixed;
+    }
+
+    thead {
+        display: table-header-group;
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        clip-path: none;
+        white-space: normal;
+
+        background: #e7eef1;
+        color: #111;
+    }
+
+    tbody {
+        display: table-row-group;
+    }
+
+    tr {
+        display: table-row;
+        break-inside: avoid;
+    }
+
+    colgroup {
+        display: table-column-group;
+    }
+
+    th,
+    td,
+    tbody th,
+    tbody td {
+        display: table-cell;
+        width: auto;
+        padding: 7px;
+        font-size: 9pt;
+    }
+
+    tbody td:last-child::before,
+    tbody a::after {
+        content: none;
+    }
+
+    tbody td:last-child,
+    .requirement,
+    .private,
+    .year {
+        font-size: 8.5pt;
+    }
+
+    footer,
+    .footer-name,
+    .footer-subtitle,
+    .footer-links a {
+        color: #111;
+    }
+
+    a {
+        color: #111;
+    }
 }
 
 </style>
+
 </head>
 
 <body id="top">
 
-<!-- HEADER -->
+<a class="skip-link" href="#profile">
+    Skip to content
+</a>
+
+<!-- =====================================
+     SVG ICON COLLECTION
+====================================== -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     aria-hidden="true"
+     style="position:absolute">
+
+    <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4"/>
+        <path d="M4 21v-2a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v2"/>
+    </symbol>
+
+    <symbol id="i-light" viewBox="0 0 24 24">
+        <path d="M9 18h6M10 22h4"/>
+        <path d="M8 15a7 7 0 1 1 8 0v1H8Z"/>
+    </symbol>
+
+    <symbol id="i-skills" viewBox="0 0 24 24">
+        <path d="M3 6h5m5 0h8M3 12h12m5 0h1M3 18h3m5 0h10"/>
+        <rect x="8" y="4" width="5" height="4" rx="1"/>
+        <rect x="15" y="10" width="5" height="4" rx="1"/>
+        <rect x="6" y="16" width="5" height="4" rx="1"/>
+    </symbol>
+
+    <symbol id="i-work" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="14" rx="2"/>
+        <path d="M8 7V4h8v3M3 12l9 3 9-3M12 13v4"/>
+    </symbol>
+
+    <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/>
+    </symbol>
+
+    <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M3 6l9 7 9-7"/>
+    </symbol>
+
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="7.5" cy="8" r="0.8"/>
+        <path d="M7.5 11v6M11 17v-6M11 14a3 3 0 0 1 6 0v3"/>
+    </symbol>
+
+    <symbol id="i-date" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5"/>
+    </symbol>
+
+</svg>
+
+<!-- =====================================
+     HERO
+====================================== -->
 
 <header class="hero">
 
-<div class="container hero-layout">
+    <div class="container hero-content">
 
-<div>
+        <div>
 
-<div class="eyebrow">
-Research Portfolio · 4169
-</div>
+            <div class="eyebrow">
+                Research Portfolio · 4169
+            </div>
 
-<h1>Reza Moradi</h1>
+            <h1>Reza Moradi</h1>
 
-<div class="subtitle">
-Multi-Agent Systems for<br>
-Human-Building Coordination
-</div>
+            <div class="hero-title">
+                Multi-Agent Systems for<br>
+                Human-Building Coordination
+            </div>
 
-<div class="institution">
-TU Delft · PhD Application
-</div>
+            <div class="hero-institution">
+                TU Delft · PhD Application
+            </div>
 
-<div class="contact">
+            <div class="hero-links">
 
-<a href="mailto:rezymo@gmail.com">
+                <a class="hero-button primary"
+                   href="mailto:rezymo@gmail.com">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<rect x="3" y="5" width="18" height="14" rx="2"/>
-<path d="M3 6L12 13 21 6"/>
-</svg>
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-mail"/>
+                    </svg>
 
-Email
+                    Email
 
-</a>
+                </a>
 
-<a href="https://github.com/rezymo"
-target="_blank" rel="noopener noreferrer">
+                <a class="hero-button"
+                   href="https://github.com/rezymo"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/>
-</svg>
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-code"/>
+                    </svg>
 
-GitHub
+                    GitHub
 
-</a>
+                </a>
 
-<a href="https://www.linkedin.com/in/rezymo/"
-target="_blank" rel="noopener noreferrer">
+                <a class="hero-button"
+                   href="https://www.linkedin.com/in/rezymo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<rect x="3" y="3" width="18" height="18" rx="3"/>
-<path d="M7 10V17M7 7V7.1M11 17V10M11 13C11 9 17 9 17 13V17"/>
-</svg>
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-linkedin"/>
+                    </svg>
 
-LinkedIn
+                    LinkedIn
 
-</a>
+                </a>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-<!-- CUSTOM BUILDING ILLUSTRATION -->
+        <!-- Architectural coordination illustration -->
 
-<svg class="hero-art"
-viewBox="0 0 480 380"
-xmlns="http://www.w3.org/2000/svg"
-aria-hidden="true">
+        <div class="hero-illustration" aria-hidden="true">
 
-<defs>
+            <svg viewBox="0 0 500 390"
+                 xmlns="http://www.w3.org/2000/svg">
 
-<linearGradient id="glass" x2="1" y2="1">
-<stop stop-color="#298ba0" stop-opacity=".85"/>
-<stop offset="1" stop-color="#0a3149" stop-opacity=".88"/>
-</linearGradient>
+                <defs>
 
-<radialGradient id="halo">
-<stop stop-color="#a1fff1" stop-opacity=".75"/>
-<stop offset="1" stop-color="#4efadc" stop-opacity="0"/>
-</radialGradient>
+                    <linearGradient id="glass"
+                                    x1="0%"
+                                    y1="0%"
+                                    x2="100%"
+                                    y2="100%">
 
-<g id="deck"
-stroke="#82d8e2"
-stroke-width="1"
-stroke-linejoin="round">
+                        <stop offset="0%"
+                              stop-color="#35babc"
+                              stop-opacity="0.23"/>
 
-<path fill="#123d54"
-d="M37 112L235 204 443 112V121L235 214 37 121Z"/>
+                        <stop offset="100%"
+                              stop-color="#77e6da"
+                              stop-opacity="0.06"/>
 
-<path fill="url(#glass)"
-d="M37 112L245 20 443 112 235 204Z"/>
+                    </linearGradient>
 
-<g transform="matrix(1 .465 -1 .442 245 20)"
-fill="none"
-stroke="#afeff0">
+                    <radialGradient id="glow">
 
-<path d="M10 10H188V198H10ZM10 92H90V10M90 92V122H188M124 122V198M10 139H57M74 139H124M45 139V198"/>
+                        <stop offset="0%"
+                              stop-color="#80ffe2"
+                              stop-opacity="0.65"/>
 
-<path stroke-width="3"
-d="M10 10H188V81M188 100V198H10V162M10 144V10M90 10V59M90 78V122H151M124 150V198"/>
+                        <stop offset="100%"
+                              stop-color="#80ffe2"
+                              stop-opacity="0"/>
 
-</g>
+                    </radialGradient>
 
-</g>
+                    <g id="floor">
 
-</defs>
+                        <polygon
+                            points="35,103 250,8 465,103 250,198"
+                            fill="url(#glass)"
+                            stroke="#8bdadf"
+                            stroke-width="1.5"/>
 
-<g stroke="#91d8ea"
-stroke-dasharray="3 5"
-opacity=".58">
+                        <polyline
+                            points="35,103 35,113 250,208 465,113 465,103"
+                            fill="none"
+                            stroke="#6bbbc7"
+                            stroke-width="1.2"/>
 
-<path d="M37 125V277M443 125V277M245 33V178M235 217V369"/>
+                        <polygon
+                            points="56,103 250,17 444,103 250,189"
+                            fill="none"
+                            stroke="#a3e6e5"
+                            stroke-width="2.1"/>
 
-</g>
+                        <path
+                            d="M155 60L347 146
+                               M153 146L345 60
+                               M250 103L303 126
+                               M104 82L199 124
+                               M300 38L205 81"
+                            fill="none"
+                            stroke="#8ad1d8"
+                            stroke-width="1.3"/>
 
-<use href="#deck" y="146"/>
-<use href="#deck" y="77"/>
-<use href="#deck" y="8"/>
+                    </g>
 
-<path
-d="M138 123V261L238 306 339 260V122L245 78 138 123 238 168 339 122M238 168V306"
-fill="none"
-stroke="#68f7da"
-stroke-width="1.8"
-stroke-dasharray="5 4"/>
+                    <g id="node">
 
-<g class="node">
-<circle cx="138" cy="123" r="22" fill="url(#halo)"/>
-<circle cx="138" cy="123" r="6" fill="#94ffdf"/>
-</g>
+                        <circle r="26" fill="url(#glow)"/>
 
-<g class="node">
-<circle cx="238" cy="168" r="22" fill="url(#halo)"/>
-<circle cx="238" cy="168" r="6" fill="#94ffdf"/>
-</g>
+                        <circle r="6.5"
+                                fill="#91ffe3"
+                                stroke="#bcfff1"
+                                stroke-width="1"/>
 
-<g class="node">
-<circle cx="339" cy="122" r="22" fill="url(#halo)"/>
-<circle cx="339" cy="122" r="6" fill="#94ffdf"/>
-</g>
+                    </g>
 
-<g class="node">
-<circle cx="245" cy="78" r="22" fill="url(#halo)"/>
-<circle cx="245" cy="78" r="6" fill="#94ffdf"/>
-</g>
+                </defs>
 
-<g class="node">
-<circle cx="138" cy="261" r="22" fill="url(#halo)"/>
-<circle cx="138" cy="261" r="6" fill="#94ffdf"/>
-</g>
+                <g transform="translate(0 10)">
 
-<g class="node">
-<circle cx="238" cy="306" r="22" fill="url(#halo)"/>
-<circle cx="238" cy="306" r="6" fill="#94ffdf"/>
-</g>
+                    <use href="#floor" y="150"/>
 
-<g class="node">
-<circle cx="339" cy="260" r="22" fill="url(#halo)"/>
-<circle cx="339" cy="260" r="6" fill="#94ffdf"/>
-</g>
+                    <use href="#floor" y="75"/>
 
-<g class="node">
-<circle cx="238" cy="237" r="22" fill="url(#halo)"/>
-<circle cx="238" cy="237" r="6" fill="#94ffdf"/>
-</g>
+                    <use href="#floor"/>
 
-</svg>
+                    <g stroke="#86d5db"
+                       stroke-width="1"
+                       stroke-dasharray="3 5"
+                       opacity="0.45">
 
-</div>
+                        <path d="M35 113V263"/>
+                        <path d="M465 113V263"/>
+                        <path d="M250 208V358"/>
+
+                    </g>
+
+                    <g fill="none"
+                       stroke="#70f1d6"
+                       stroke-width="2"
+                       stroke-dasharray="6 5">
+
+                        <path d="M143 103L250 55L357 103L250 151Z"/>
+
+                        <path d="M143 103V253L250 301L357 253V103"/>
+
+                        <path d="M250 151V301"/>
+
+                    </g>
+
+                    <use href="#node" x="143" y="103"/>
+                    <use href="#node" x="250" y="55"/>
+                    <use href="#node" x="357" y="103"/>
+                    <use href="#node" x="250" y="151"/>
+
+                    <use href="#node" x="250" y="226"/>
+
+                    <use href="#node" x="143" y="253"/>
+                    <use href="#node" x="357" y="253"/>
+                    <use href="#node" x="250" y="301"/>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+    </div>
+
 </header>
 
-<!-- NAVIGATION -->
+<!-- =====================================
+     NAVIGATION
+====================================== -->
 
 <nav class="navigation" aria-label="Portfolio sections">
 
-<div class="container">
+    <div class="container nav-inner">
 
-<a href="#profile">
+        <a href="#profile">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<circle cx="12" cy="7" r="4"/>
-<path d="M4 21V19Q4 13 12 13T20 19V21"/>
-</svg>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-user"/>
+            </svg>
 
-Profile
+            Profile
 
-</a>
+        </a>
 
-<a href="#motivation">
+        <a href="#motivation">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M9 21H15M9 17C9 14 5 14 5 9A7 7 0 1 1 19 9C19 14 15 14 15 17Z"/>
-</svg>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-light"/>
+            </svg>
 
-Motivation
+            Motivation
 
-</a>
+        </a>
 
-<a href="#skills">
+        <a href="#skills">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 6H8M12 6H21M3 17H14M18 17H21M8 4H12V8H8ZM14 15H18V19H14Z"/>
-</svg>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-skills"/>
+            </svg>
 
-Technical skills
+            Technical skills
 
-</a>
+        </a>
 
-<a href="#experience">
+        <a href="#experience">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 7H21V20H3ZM8 7V3H16V7M3 12Q12 16 21 12M12 12V16"/>
-</svg>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-work"/>
+            </svg>
 
-Experience and fit
+            Experience and fit
 
-</a>
+        </a>
 
-<a href="#work">
+        <a href="#work">
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 5H21V19H3ZM7 9L10 12 7 15M13 15H17"/>
-</svg>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-code"/>
+            </svg>
 
-Selected work and code
+            Selected work and code
 
-</a>
+        </a>
 
-</div>
+    </div>
 
 </nav>
 
 <main class="container">
 
-<!-- SECTION 1 -->
+<!-- =====================================
+     01. PROFILE
+====================================== -->
 
-<section id="profile">
+<section class="panel" id="profile">
 
-<div class="section-title">
+    <div class="section-heading">
 
-<span class="number">01</span>
+        <div class="section-icon">
 
-<h2>Profile</h2>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-user"/>
+            </svg>
 
-</div>
+        </div>
 
-<div class="panel">
+        <h2>Profile</h2>
 
-<dl class="profile-grid">
+        <span class="section-number">01</span>
 
-<dt>
+    </div>
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M2 9L12 4 22 9 12 14ZM6 11V17Q12 21 18 17V11M22 9V16"/>
-</svg>
+    <dl class="profile">
 
-Master's degree
+        <dt>Master’s degree</dt>
+        <dd>Master of Science (M.Sc.)</dd>
 
-</dt>
+        <dt>Discipline</dt>
 
-<dd>M.Sc.</dd>
+        <dd>
+            Computer Engineering, Artificial Intelligence
+            and Robotics
+        </dd>
 
-<dt>
+        <dt>University</dt>
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/>
-</svg>
+        <dd>
+            Iran University of Science and Technology,
+            Tehran, Iran
+        </dd>
 
-Discipline
+        <dt>Thesis title</dt>
 
-</dt>
+        <dd class="thesis">
+            Improving Named Entity Recognition (NER)
+            in the Persian Language Using
+            Language-Specific Clues and Transfer Learning
+        </dd>
 
-<dd>
-Computer Engineering, Artificial Intelligence and Robotics
-</dd>
+        <dt>Earliest possible start date</dt>
 
-<dt>
+        <dd>
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M2 9L12 3 22 9ZM5 12V18M12 12V18M19 12V18M2 21H22"/>
-</svg>
+            <span class="start-date">
 
-University
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-date"/>
+                </svg>
 
-</dt>
+                1 September 2027
 
-<dd>
-Iran University of Science and Technology, Tehran, Iran
-</dd>
+            </span>
 
-<dt>
+        </dd>
 
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M5 2H15L20 7V22H5ZM14 2V8H20M8 12H17M8 16H15"/>
-</svg>
-
-Thesis title
-
-</dt>
-
-<dd>
-Improving Named Entity Recognition (NER) in the Persian Language
-Using Language-Specific Clues and Transfer Learning
-</dd>
-
-<dt>
-
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21M8 15L11 18 16 13"/>
-</svg>
-
-Earliest start date
-
-</dt>
-
-<dd>
-
-<span class="date-badge">
-1 September 2027
-</span>
-
-</dd>
-
-</dl>
-
-</div>
+    </dl>
 
 </section>
 
-<!-- SECTION 2 -->
+<!-- =====================================
+     02. MOTIVATION
+====================================== -->
 
-<section id="motivation">
+<section class="panel" id="motivation">
 
-<div class="section-title">
+    <div class="section-heading">
 
-<span class="number">02</span>
+        <div class="section-icon">
 
-<h2>Motivation</h2>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-light"/>
+            </svg>
 
-</div>
+        </div>
 
-<div class="panel motivation">
+        <h2>Motivation</h2>
 
-<p>
-At a delivery platform in Tehran, I developed demand forecasts
-that helped determine how many couriers should be invited to
-move between zones. Couriers could decline an offer, particularly
-when the journey was long. Although we recorded their responses,
-we rarely knew why they declined. This experience made me
-interested in how automated systems can learn from people
-whose decisions they cannot fully observe.
-</p>
+        <span class="section-number">02</span>
 
-<p>
-I see a related problem in buildings. If someone turns down
-the heating during a crowded meeting, should a room agent
-remember that choice tomorrow? The answer may depend on
-occupancy, individual preferences and the circumstances
-surrounding the decision.
-</p>
+    </div>
 
-<p>
-At TU Delft, I would like to investigate whether agents that
-ask for occasional feedback can make better decisions than
-agents that learn from overrides alone. I would compare
-discomfort across occupants, repeated overrides and energy
-consumption. I am particularly interested in how these agents
-could coordinate when occupants have conflicting preferences.
-Building simulation would be a new area of research for me,
-and one I am keen to explore.
-</p>
+    <div class="motivation-text">
 
-</div>
+        <p>
+            At a delivery platform in Tehran, I built demand
+            forecasts that helped determine how many couriers
+            to ask to move between zones. Couriers could decline
+            these requests. We could observe their decisions,
+            but we rarely knew the reasons behind them.
+            This made me interested in how an automated system
+            should respond when people disagree with its
+            recommendations.
+        </p>
 
-<!-- INTERACTIVE EXAMPLE -->
+        <p>
+            I see a similar question in shared buildings.
+            If someone changes the temperature during a crowded
+            meeting, what should a building agent learn from
+            that action? The same person might prefer a
+            different setting the following morning, and
+            other occupants may have different preferences.
+        </p>
 
-<div class="demo">
+        <p>
+            At TU Delft, I would like to investigate when an
+            agent should act on observed behaviour and when
+            it should ask for clarification. I would compare
+            agents learning from overrides alone with agents
+            that can explain a proposed change and ask a
+            short question. I would evaluate energy use,
+            repeated overrides and the distribution of
+            discomfort across occupants.
+        </p>
 
-<div>
+        <p>
+            My experience in forecasting, simulation and
+            graph learning gives me a starting point for
+            this work. I would particularly welcome the
+            opportunity to learn how building physics and
+            operational constraints affect these decisions.
+        </p>
 
-<div class="demo-label">
-INTERACTIVE EXAMPLE
-</div>
-
-<h3>One room, two preferences</h3>
-
-<p>
-Two occupants share an office but prefer different temperatures.
-How should a room controller choose a setting that treats both
-occupants equally?
-</p>
-
-<p>
-Move either slider to explore a simple coordination rule.
-The controller selects the midpoint, minimising the largest
-absolute deviation from either preference.
-</p>
-
-<p class="note">
-This is an illustrative mathematical example with hypothetical
-preferences. It excludes thermal dynamics, energy costs and
-differences in individual comfort sensitivity.
-</p>
-
-</div>
-
-<div class="controls">
-
-<label for="occupantA">
-Occupant A
-<output id="valueA" for="occupantA">20°C</output>
-</label>
-
-<input type="range"
-id="occupantA"
-min="18"
-max="28"
-step="0.5"
-value="20">
-
-<label for="occupantB">
-Occupant B
-<output id="valueB" for="occupantB">25°C</output>
-</label>
-
-<input type="range"
-id="occupantB"
-min="18"
-max="28"
-step="0.5"
-value="25">
-
-<div class="result" aria-live="polite">
-
-<div class="result-label">
-Proposed temperature
-</div>
-
-<div class="temperature" id="temperature">
-22.5°C
-</div>
-
-<div class="deviation" id="deviation">
-Maximum deviation: 2.5°C
-</div>
-
-</div>
-
-<button type="button" id="reset">
-Reset example
-</button>
-
-</div>
-
-</div>
+    </div>
 
 </section>
 
-<!-- SECTION 3 -->
+<!-- =====================================
+     03. TECHNICAL SKILLS
+====================================== -->
 
-<section id="skills">
+<section class="panel" id="skills">
 
-<div class="section-title">
+    <div class="section-heading">
 
-<span class="number">03</span>
+        <div class="section-icon">
 
-<h2>Technical skills</h2>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-skills"/>
+            </svg>
 
-</div>
+        </div>
 
-<div class="table-wrap">
+        <h2>Technical skills</h2>
 
-<table>
+        <span class="section-number">03</span>
 
-<thead>
+    </div>
 
-<tr>
-<th scope="col">Language, framework, or tool</th>
-<th scope="col">Past project</th>
-<th scope="col">Evidence</th>
-</tr>
+    <div class="table-wrapper">
 
-</thead>
+        <table aria-label="Technical skills and supporting evidence">
 
-<tbody>
+            <colgroup>
+                <col class="first">
+                <col class="second">
+                <col class="third">
+            </colgroup>
 
-<tr>
+            <thead>
 
-<th scope="row">
-Python, scikit-learn, XGBoost
-</th>
+                <tr>
+                    <th scope="col">
+                        Language, framework or tool
+                    </th>
 
-<td data-label="Past project">
-Developed credit rating models on 122,066 retail loans.
-Evaluated performance on later months and assessed
-probability calibration.
-</td>
+                    <th scope="col">
+                        Past project
+                    </th>
 
-<td data-label="Evidence">
-Submitted manuscript. Private code.
-Public example:
-<a href="https://github.com/rezymo/coil-insurance-ranking">
-Insurance ranking
-</a>
-</td>
+                    <th scope="col">
+                        Evidence
+                    </th>
+                </tr>
 
-</tr>
+            </thead>
 
-<tr>
+            <tbody>
 
-<th scope="row">
-PyTorch, PyTorch Geometric
-</th>
+                <tr>
 
-<td data-label="Past project">
-Investigated graph convolutional networks on a citation
-graph using ten network depths and five random seeds
-per depth.
-</td>
+                    <th scope="row">
+                        Python, NumPy and pandas
+                    </th>
 
-<td data-label="Evidence">
-<a class="evidence"
-href="https://github.com/rezymo/cora-gcn-depth">
-Code and results
-</a>
-</td>
+                    <td>
+                        Simulated driver responses to
+                        repositioning offers in Bremen and
+                        New York under alternative behavioural
+                        assumptions.
+                    </td>
 
-</tr>
+                    <td>
+                        <a href="https://github.com/rezymo/pickup-delay-check"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Simulation and results
+                        </a>
+                    </td>
 
-<tr>
+                </tr>
 
-<th scope="row">
-LangChain, LangGraph
-</th>
+                <tr>
 
-<td data-label="Past project">
-Developed a customer-service agent that handled multi-step
-requests and queried multiple databases in English
-and Azerbaijani.
-</td>
+                    <th scope="row">
+                        PyTorch and PyTorch Geometric
+                    </th>
 
-<td data-label="Evidence">
-Private company code. I can explain the architecture
-during an interview.
-</td>
+                    <td>
+                        Compared graph convolutional networks
+                        across ten depths and five random
+                        seeds per depth on the Cora citation
+                        network.
+                    </td>
 
-</tr>
+                    <td>
 
-<tr>
+                        <a href="https://github.com/rezymo/cora-gcn-depth"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Graph learning experiment
+                        </a>
 
-<th scope="row">
-Knowledge graph question answering
-</th>
+                    </td>
 
-<td data-label="Past project">
-Co-developed ParsSimpleQA, a dataset and system for
-answering Persian questions using facts from the
-Farsbase knowledge graph.
-</td>
+                </tr>
 
-<td data-label="Evidence">
-<a class="evidence"
-href="https://aclanthology.org/2022.nlp4dh-1.9/">
-Published paper
-</a>
-</td>
+                <tr>
 
-</tr>
+                    <th scope="row">
+                        Scikit-learn and XGBoost
+                    </th>
 
-<tr>
+                    <td>
+                        Developed credit rating models on
+                        122,066 loans and evaluated their
+                        discrimination and calibration on
+                        later observations.
+                    </td>
 
-<th scope="row">
-NumPy, pandas, simulation
-</th>
+                    <td>
 
-<td data-label="Past project">
-Compared three assumptions about driver responses
-to repositioning offers in Bremen and New York.
-</td>
+                        <span class="private">
+                            Company code is confidential.
+                        </span>
 
-<td data-label="Evidence">
-<a class="evidence"
-href="https://github.com/rezymo/pickup-delay-check">
-Simulation
-</a>
-</td>
+                        <br>
 
-</tr>
+                        <a class="evidence"
+                           href="https://github.com/rezymo/coil-insurance-ranking"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Related public study
+                        </a>
 
-<tr>
+                    </td>
 
-<th scope="row">
-SQL, ClickHouse, Airflow, MLflow
-</th>
+                </tr>
 
-<td data-label="Past project">
-Developed daily training, evaluation and batch prediction
-pipelines for demand forecasting and credit models.
-</td>
+                <tr>
 
-<td data-label="Evidence">
-Private production systems.
-</td>
+                    <th scope="row">
+                        LangChain and LangGraph
+                    </th>
 
-</tr>
+                    <td>
+                        Built a customer-service agent that
+                        handled multi-step requests and
+                        queried several databases in English
+                        and Azerbaijani.
+                    </td>
 
-<tr>
+                    <td>
 
-<th scope="row">
-Git, unittest, GitHub Actions
-</th>
+                        <span class="private">
+                            Proprietary implementation.
+                            Architecture available for discussion.
+                        </span>
 
-<td data-label="Past project">
-Implemented automated checks comparing archived
-experimental results against reported numerical values.
-</td>
+                    </td>
 
-<td data-label="Evidence">
+                </tr>
 
-<a href="https://github.com/rezymo/cora-gcn-depth/tree/main/tests">
-Tests
-</a>
+                <tr>
 
-and
+                    <th scope="row">
+                        Knowledge graphs
+                    </th>
 
-<a href="https://github.com/rezymo/cora-gcn-depth/blob/main/.github/workflows/checks.yml">
-Workflow
-</a>
+                    <td>
+                        Co-developed ParsSimpleQA, a Persian
+                        question answering dataset and system
+                        using the Farsbase knowledge graph.
+                    </td>
 
-</td>
+                    <td>
 
-</tr>
+                        <a href="https://aclanthology.org/2022.nlp4dh-1.9/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Published paper
+                        </a>
 
-</tbody>
+                    </td>
 
-</table>
+                </tr>
 
-</div>
+                <tr>
+
+                    <th scope="row">
+                        SQL and ClickHouse
+                    </th>
+
+                    <td>
+                        Prepared historical demand and
+                        operational data for daily forecasting
+                        and prediction pipelines.
+                    </td>
+
+                    <td>
+
+                        <span class="private">
+                            Internal production systems.
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+                        Airflow and MLflow
+                    </th>
+
+                    <td>
+                        Automated model training, evaluation
+                        and batch prediction for operational
+                        forecasting applications.
+                    </td>
+
+                    <td>
+
+                        <span class="private">
+                            Internal production pipelines.
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+                        Git, unittest and GitHub Actions
+                    </th>
+
+                    <td>
+                        Implemented automated checks to compare
+                        archived experimental outputs with
+                        reported results.
+                    </td>
+
+                    <td>
+
+                        <a href="https://github.com/rezymo/cora-gcn-depth/tree/main/tests"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Tests
+                        </a>
+
+                        <br>
+
+                        <a href="https://github.com/rezymo/cora-gcn-depth/blob/main/.github/workflows/checks.yml"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Automated workflow
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </section>
 
-<!-- SECTION 4 -->
+<!-- =====================================
+     04. EXPERIENCE AND FIT
+====================================== -->
 
-<section id="experience">
+<section class="panel" id="experience">
 
-<div class="section-title">
+    <div class="section-heading">
 
-<span class="number">04</span>
+        <div class="section-icon">
 
-<h2>Experience and fit</h2>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-work"/>
+            </svg>
 
-</div>
+        </div>
 
-<div class="table-wrap">
+        <h2>Experience and fit</h2>
 
-<table>
+        <span class="section-number">04</span>
 
-<thead>
+    </div>
 
-<tr>
-<th scope="col">Requirement or research activity</th>
-<th scope="col">Experience and contribution</th>
-<th scope="col">Evidence</th>
-</tr>
+    <div class="table-wrapper">
 
-</thead>
+        <table aria-label="Research requirements and individual experience">
 
-<tbody>
+            <colgroup>
+                <col class="first">
+                <col class="second">
+                <col class="third">
+            </colgroup>
 
-<tr>
+            <thead>
 
-<th scope="row">
-Machine learning
-</th>
+                <tr>
 
-<td data-label="Experience and contribution">
-Over six years developing forecasting, classification
-and credit risk models. Evaluated predictive performance
-on later observations to assess generalisation.
-</td>
+                    <th scope="col">
+                        Requirement or research activity
+                    </th>
 
-<td data-label="Evidence">
+                    <th scope="col">
+                        Experience and contribution
+                    </th>
 
-<a href="https://aclanthology.org/2022.nlp4dh-1.9/">
-Paper
-</a>
+                    <th scope="col">
+                        Evidence
+                    </th>
 
-and
+                </tr>
 
-<a href="https://github.com/rezymo">
-Public code
-</a>
+            </thead>
 
-</td>
+            <tbody>
 
-</tr>
+                <tr>
 
-<tr>
+                    <th scope="row">
 
-<th scope="row">
-Agentic AI
-</th>
+                        Multi-agent systems
 
-<td data-label="Experience and contribution">
-Built an agent that handled multi-step requests and
-queried databases. Coordinated the six-member team
-responsible for its development.
-</td>
+                        <span class="requirement">
+                            Independent participants may
+                            pursue competing objectives.
+                        </span>
 
-<td data-label="Evidence">
-Private company implementation.
-</td>
+                    </th>
 
-</tr>
+                    <td>
+                        Completed a graduate course in
+                        multi-agent systems (16.25/20).
+                        Later modelled couriers who could
+                        independently accept or reject
+                        repositioning requests.
+                    </td>
 
-<tr>
+                    <td>
+                        MSc transcript
+                        <br>
 
-<th scope="row">
-Knowledge graphs
-</th>
+                        <a class="evidence"
+                           href="https://github.com/rezymo/pickup-delay-check"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Related simulation
+                        </a>
 
-<td data-label="Experience and contribution">
-Co-developed a dataset and question answering system
-over a Persian knowledge graph, experience relevant
-to representing relationships among building entities.
-</td>
+                    </td>
 
-<td data-label="Evidence">
+                </tr>
 
-<a class="evidence"
-href="https://aclanthology.org/2022.nlp4dh-1.9/">
-ParsSimpleQA
-</a>
+                <tr>
 
-</td>
+                    <th scope="row">
 
-</tr>
+                        Learning from incomplete information
 
-<tr>
+                        <span class="requirement">
+                            Observed actions may reveal only
+                            part of an occupant’s preferences.
+                        </span>
 
-<th scope="row">
-Multi-agent systems
-</th>
+                    </th>
 
-<td data-label="Experience and contribution">
-Completed a master's course in multi-agent systems
-with a grade of 16.25/20. Studied related coordination
-problems involving courier repositioning.
-</td>
+                    <td>
+                        Worked with demand observations
+                        affected by courier availability
+                        and credit outcomes observed only
+                        for approved borrowers.
+                    </td>
 
-<td data-label="Evidence">
+                    <td>
 
-Transcript and
+                        <a href="https://github.com/rezymo/pickup-delay-check"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Assumptions and limitations
+                        </a>
 
-<a href="https://github.com/rezymo/pickup-delay-check">
-Simulation
-</a>
+                    </td>
 
-</td>
+                </tr>
 
-</tr>
+                <tr>
 
-<tr>
+                    <th scope="row">
 
-<th scope="row">
-Reinforcement learning
-</th>
+                        Individual preferences
 
-<td data-label="Experience and contribution">
-Studied the fundamentals independently. I would like
-to investigate how controllers learn from occupant
-feedback under operational constraints.
-</td>
+                        <span class="requirement">
+                            Average outcomes may conceal
+                            differences between people.
+                        </span>
 
-<td data-label="Evidence" class="skill-gap">
-No completed project yet.
-</td>
+                    </th>
 
-</tr>
+                    <td>
+                        Examined how alternative assumptions
+                        about willingness to travel affect
+                        timely arrivals while holding average
+                        acceptance constant.
+                    </td>
 
-<tr>
+                    <td>
 
-<th scope="row">
-Explainable AI
-</th>
+                        <a href="https://github.com/rezymo/pickup-delay-check"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Behavioural comparison
+                        </a>
 
-<td data-label="Experience and contribution">
-Used SHAP for feature selection in credit models.
-Investigated which customers a predictive ranking
-failed to identify.
-</td>
+                    </td>
 
-<td data-label="Evidence">
+                </tr>
 
-<a class="evidence"
-href="https://github.com/rezymo/coil-insurance-ranking#who-gets-missed">
-Error analysis
-</a>
+                <tr>
 
-</td>
+                    <th scope="row">
 
-</tr>
+                        Graph neural networks
 
-<tr>
+                        <span class="requirement">
+                            Graphs can represent relationships
+                            between spaces, devices and occupants.
+                        </span>
 
-<th scope="row">
-Individual preferences and conflicting objectives
-</th>
+                    </th>
 
-<td data-label="Experience and contribution">
-Compared how three assumptions about willingness
-to relocate affect arrivals while keeping average
-acceptance constant.
-</td>
+                    <td>
+                        Designed a 50-run experiment to
+                        investigate how graph convolutional
+                        depth and local neighbourhood agreement
+                        affect classification errors.
+                    </td>
 
-<td data-label="Evidence">
+                    <td>
 
-<a class="evidence"
-href="https://github.com/rezymo/pickup-delay-check#what-happened-to-the-accepted-moves">
-Results
-</a>
+                        <a href="https://github.com/rezymo/cora-gcn-depth"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GCN experiment
+                        </a>
 
-</td>
+                    </td>
 
-</tr>
+                </tr>
 
-<tr>
+                <tr>
 
-<th scope="row">
-Learning from incomplete information
-</th>
+                    <th scope="row">
 
-<td data-label="Experience and contribution">
-Worked with demand observations affected by courier
-availability and repayment outcomes observed only
-for approved borrowers.
-</td>
+                        Machine learning and forecasting
 
-<td data-label="Evidence">
+                        <span class="requirement">
+                            Building agents may need to
+                            anticipate changing occupancy patterns.
+                        </span>
 
-<a href="https://github.com/rezymo/pickup-delay-check#why-i-changed-the-question">
-Simulation limitations
-</a>
+                    </th>
 
-</td>
+                    <td>
+                        Led demand forecasting across ten
+                        delivery zones in Tehran and tested
+                        model performance on later periods,
+                        including unusual operating conditions.
+                    </td>
 
-</tr>
+                    <td>
 
-<tr>
+                        <span class="private">
+                            Company forecasting models.
+                        </span>
 
-<th scope="row">
-Working with expert users
-</th>
+                        <br>
 
-<td data-label="Experience and contribution">
-Developed COVID-19 triage and severity models with
-hospital clinicians. Physicians retained responsibility
-for the final decision.
-</td>
+                        <a class="evidence"
+                           href="https://github.com/rezymo/coil-insurance-ranking"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Public ML example
+                        </a>
 
-<td data-label="Evidence">
-Firouzi et al. (2021), IEEE Internet of Things Journal,
-8(16), 12826–12846.
-</td>
+                    </td>
 
-</tr>
+                </tr>
 
-<tr>
+                <tr>
 
-<th scope="row">
-Designing and evaluating experiments
-</th>
+                    <th scope="row">
 
-<td data-label="Experience and contribution">
-Designed A/B tests for courier incentives and repeated
-a graph neural network experiment across 50 runs
-to investigate instability.
-</td>
+                        Agentic AI
 
-<td data-label="Evidence">
+                        <span class="requirement">
+                            Agents need to interpret requests
+                            and retrieve relevant information.
+                        </span>
 
-<a class="evidence"
-href="https://github.com/rezymo/cora-gcn-depth">
-Experimental study
-</a>
+                    </th>
 
-</td>
+                    <td>
+                        Built a multilingual customer-service
+                        agent for multi-step requests and
+                        coordinated a six-member development
+                        team.
+                    </td>
 
-</tr>
+                    <td>
 
-<tr>
+                        <span class="private">
+                            Proprietary agent implementation.
+                        </span>
 
-<th scope="row">
-Physics-based building simulation
-</th>
+                    </td>
 
-<td data-label="Experience and contribution">
-I have no direct experience in building simulation.
-I am interested in learning how to evaluate occupant-aware
-control policies in simulated environments.
-</td>
+                </tr>
 
-<td data-label="Evidence" class="skill-gap">
-Future research training.
-</td>
+                <tr>
 
-</tr>
+                    <th scope="row">
 
-<tr>
+                        Knowledge representation
 
-<th scope="row">
-Building automation and hardware integration
-</th>
+                        <span class="requirement">
+                            Agents need structured information
+                            about their environment.
+                        </span>
 
-<td data-label="Experience and contribution">
-I have not worked directly with building automation
-hardware. My previous experience includes integrating
-machine learning models into production systems.
-</td>
+                    </th>
 
-<td data-label="Evidence" class="skill-gap">
-No direct project experience.
-</td>
+                    <td>
+                        Co-developed a Persian question
+                        answering dataset and system using
+                        facts represented in a knowledge graph.
+                    </td>
 
-</tr>
+                    <td>
 
-<tr>
+                        <a href="https://aclanthology.org/2022.nlp4dh-1.9/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ParsSimpleQA
+                        </a>
 
-<th scope="row">
-Inferring building use from structural responses
-</th>
+                    </td>
 
-<td data-label="Experience and contribution">
-My closest experience involves estimating disease
-severity from cough audio, ECG and laboratory data.
-I have not analysed structural building signals.
-</td>
+                </tr>
 
-<td data-label="Evidence">
-Firouzi et al. (2021), as above.
-</td>
+                <tr>
 
-</tr>
+                    <th scope="row">
 
-</tbody>
+                        Explainable AI
 
-</table>
+                        <span class="requirement">
+                            Occupants may want to understand
+                            why an agent proposes a change.
+                        </span>
 
-</div>
+                    </th>
+
+                    <td>
+                        Used SHAP for feature selection in
+                        credit modelling and analysed which
+                        customers were missed by a ranking
+                        model.
+                    </td>
+
+                    <td>
+
+                        <a href="https://github.com/rezymo/coil-insurance-ranking"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Ranking and error analysis
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Experimental design
+
+                        <span class="requirement">
+                            Competing coordination policies
+                            require reproducible evaluation.
+                        </span>
+
+                    </th>
+
+                    <td>
+                        Designed A/B tests for courier
+                        incentives and repeated neural network
+                        experiments across random seeds to
+                        assess variability.
+                    </td>
+
+                    <td>
+
+                        <a href="https://github.com/rezymo/cora-gcn-depth"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Reproducible experiments
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Human oversight
+
+                        <span class="requirement">
+                            People need meaningful control
+                            over automated decisions.
+                        </span>
+
+                    </th>
+
+                    <td>
+                        Developed COVID-19 triage and severity
+                        models with hospital clinicians.
+                        Physicians retained responsibility
+                        for final decisions.
+                    </td>
+
+                    <td>
+                        Firouzi et al. (2021),
+                        IEEE Internet of Things Journal,
+                        8(16), 12826–12846.
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Reinforcement learning
+
+                        <span class="requirement">
+                            Control policies can adapt to
+                            feedback over time.
+                        </span>
+
+                    </th>
+
+                    <td>
+                        Studied introductory reinforcement
+                        learning independently. I have yet
+                        to apply it in a research project.
+                    </td>
+
+                    <td>
+                        Independent study.
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Physics-informed modelling
+
+                        <span class="requirement">
+                            Building decisions must respect
+                            physical and thermal constraints.
+                        </span>
+
+                    </th>
+
+                    <td>
+                        My previous modelling work has been
+                        data-driven. I have no direct experience
+                        with building physics or thermal
+                        simulation.
+                    </td>
+
+                    <td>
+                        Area for doctoral training.
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Building automation and digital twins
+
+                        <span class="requirement">
+                            Agents must interact with sensors,
+                            controls and physical environments.
+                        </span>
+
+                    </th>
+
+                    <td>
+                        My experience is in production
+                        machine-learning systems. Building
+                        automation, digital twins and hardware
+                        integration would be new areas for me.
+                    </td>
+
+                    <td>
+                        Area for doctoral training.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </section>
 
-<!-- SECTION 5 -->
+<!-- =====================================
+     05. SELECTED WORK AND CODE
+====================================== -->
 
-<section id="work">
+<section class="panel" id="work">
 
-<div class="section-title">
+    <div class="section-heading">
 
-<span class="number">05</span>
+        <div class="section-icon">
 
-<h2>Selected work and code</h2>
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-code"/>
+            </svg>
 
-</div>
+        </div>
 
-<div class="table-wrap">
+        <h2>Selected work and code</h2>
 
-<table>
+        <span class="section-number">05</span>
 
-<thead>
+    </div>
 
-<tr>
-<th scope="col">Project or publication</th>
-<th scope="col">Individual contribution</th>
-<th scope="col">Link to work or code</th>
-</tr>
+    <div class="table-wrapper">
 
-</thead>
+        <table aria-label="Selected publications and research projects">
 
-<tbody>
+            <colgroup>
+                <col class="first">
+                <col class="second">
+                <col class="third">
+            </colgroup>
 
-<tr>
+            <thead>
 
-<th scope="row">
-Driver responses to repositioning offers (2026)
-</th>
+                <tr>
 
-<td data-label="Individual contribution">
-Sole author. Built the simulation, checked it against
-direct probability calculations and documented
-what the data cannot establish.
-</td>
+                    <th scope="col">
+                        Project or publication
+                    </th>
 
-<td data-label="Link to work or code">
+                    <th scope="col">
+                        Individual contribution
+                    </th>
 
-<a class="evidence"
-href="https://github.com/rezymo/pickup-delay-check">
-Code and results
-</a>
+                    <th scope="col">
+                        Link to work or code
+                    </th>
 
-</td>
+                </tr>
 
-</tr>
+            </thead>
 
-<tr>
+            <tbody>
 
-<th scope="row">
-ParsSimpleQA, NLP4DH 2022
-</th>
+                <tr>
 
-<td data-label="Individual contribution">
-Co-developed the dataset and question answering
-system. Shared equal contribution with two other
-members of the author team.
-</td>
+                    <th scope="row">
 
-<td data-label="Link to work or code">
+                        Driver responses to repositioning offers
 
-<a class="evidence"
-href="https://aclanthology.org/2022.nlp4dh-1.9/">
-Published paper
-</a>
+                        <span class="year">
+                            2026 · Simulation
+                        </span>
 
-</td>
+                    </th>
 
-</tr>
+                    <td>
+                        Sole author. Built the simulation,
+                        checked results against direct
+                        probability calculations and documented
+                        which behavioural assumptions could
+                        be evaluated using the available data.
+                    </td>
 
-<tr>
+                    <td>
 
-<th scope="row">
-Depth of graph convolutional networks (2026)
-</th>
+                        <a href="https://github.com/rezymo/pickup-delay-check"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Code and results
+                        </a>
 
-<td data-label="Individual contribution">
-Sole author. Designed a 50-run comparison and
-analysed classification errors according to local
-topic agreement.
-</td>
+                    </td>
 
-<td data-label="Link to work or code">
+                </tr>
 
-<a class="evidence"
-href="https://github.com/rezymo/cora-gcn-depth">
-Code and results
-</a>
+                <tr>
 
-</td>
+                    <th scope="row">
 
-</tr>
+                        Depth of graph convolutional networks
 
-<tr>
+                        <span class="year">
+                            2026 · Graph learning
+                        </span>
 
-<th scope="row">
-Routing banking requests (2026)
-</th>
+                    </th>
 
-<td data-label="Individual contribution">
-Sole author. Compared text classification models
-and evaluated a decision rule that passes uncertain
-requests to a human operator.
-</td>
+                    <td>
+                        Sole author. Designed and analysed
+                        50 training runs and examined how
+                        errors varied with local agreement
+                        between neighbouring nodes.
+                    </td>
 
-<td data-label="Link to work or code">
+                    <td>
 
-<a class="evidence"
-href="https://github.com/rezymo/banking-intent-routing">
-Code and results
-</a>
+                        <a href="https://github.com/rezymo/cora-gcn-depth"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Code and experiments
+                        </a>
 
-</td>
+                    </td>
 
-</tr>
+                </tr>
 
-<tr>
+                <tr>
 
-<th scope="row">
-Demand forecasting for courier repositioning (2024–2026)
-</th>
+                    <th scope="row">
 
-<td data-label="Individual contribution">
-Led demand forecasting across ten zones of Tehran.
-The forecasts determined how many couriers
-received repositioning offers.
-</td>
+                        ParsSimpleQA
 
-<td data-label="Link to work or code">
+                        <span class="year">
+                            2022 · NLP4DH
+                        </span>
 
-Private company code.
+                    </th>
 
-<a href="https://github.com/rezymo/pickup-delay-check">
-Related simulation
-</a>
+                    <td>
+                        Co-developed the dataset and
+                        question answering system for
+                        Persian questions over a knowledge
+                        graph.
+                    </td>
 
-</td>
+                    <td>
 
-</tr>
+                        <a href="https://aclanthology.org/2022.nlp4dh-1.9/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ACL Anthology
+                        </a>
 
-</tbody>
+                    </td>
 
-</table>
+                </tr>
 
-</div>
+                <tr>
+
+                    <th scope="row">
+
+                        Routing banking requests
+
+                        <span class="year">
+                            2026 · Human oversight
+                        </span>
+
+                    </th>
+
+                    <td>
+                        Sole author. Compared text
+                        classification models and evaluated
+                        a decision rule that refers uncertain
+                        requests to a human reviewer.
+                    </td>
+
+                    <td>
+
+                        <a href="https://github.com/rezymo/banking-intent-routing"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Code and evaluation
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Insurance customer ranking
+
+                        <span class="year">
+                            Predictive modelling
+                        </span>
+
+                    </th>
+
+                    <td>
+                        Evaluated customer ranking models
+                        and analysed prediction errors to
+                        identify which customers the models
+                        tended to overlook.
+                    </td>
+
+                    <td>
+
+                        <a href="https://github.com/rezymo/coil-insurance-ranking"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Code and error analysis
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th scope="row">
+
+                        Demand forecasting for courier
+                        repositioning
+
+                        <span class="year">
+                            2024–2026 · Industry
+                        </span>
+
+                    </th>
+
+                    <td>
+                        Led demand forecasting for ten
+                        zones of Tehran. The predictions
+                        informed how many couriers received
+                        requests to move between zones.
+                    </td>
+
+                    <td>
+
+                        <span class="private">
+                            Company code is confidential.
+                        </span>
+
+                        <br>
+
+                        <a class="evidence"
+                           href="https://github.com/rezymo/pickup-delay-check"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Related public simulation
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </section>
-
-<!-- FOOTER -->
-
-<footer>
-
-<div>
-© Reza Moradi · Research Portfolio
-</div>
-
-<div class="footer-links">
-
-<a href="mailto:rezymo@gmail.com">
-Email
-</a>
-
-<a href="https://github.com/rezymo">
-GitHub
-</a>
-
-<a href="#top">
-Back to top ↑
-</a>
-
-</div>
-
-</footer>
 
 </main>
 
+<!-- =====================================
+     FOOTER
+====================================== -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div>
+
+            <div class="footer-name">
+                Reza Moradi
+            </div>
+
+            <div class="footer-subtitle">
+                Research portfolio · TU Delft · Vacancy 4169
+            </div>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="mailto:rezymo@gmail.com">
+                rezymo@gmail.com
+            </a>
+
+            <a href="https://github.com/rezymo"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="#top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     ACTIVE NAVIGATION
+====================================== -->
+
 <script>
 
-/* INTERACTIVE TEMPERATURE EXAMPLE */
+(function () {
 
-const occupantA = document.getElementById("occupantA");
-const occupantB = document.getElementById("occupantB");
+    const sections = Array.from(
+        document.querySelectorAll("main section[id]")
+    );
 
-const valueA = document.getElementById("valueA");
-const valueB = document.getElementById("valueB");
+    const links = Array.from(
+        document.querySelectorAll(".navigation a")
+    );
 
-const temperature = document.getElementById("temperature");
-const deviation = document.getElementById("deviation");
+    let ticking = false;
 
-const resetButton = document.getElementById("reset");
+    function updateNavigation() {
 
-function formatTemperature(value){
+        let current = sections[0].id;
 
-    return Number(value.toFixed(2)).toString() + "°C";
+        for (const section of sections) {
 
-}
-
-function updateTemperature(){
-
-    const a = Number(occupantA.value);
-    const b = Number(occupantB.value);
-
-    const midpoint = (a + b) / 2;
-
-    const maximumDeviation = Math.abs(a - b) / 2;
-
-    valueA.textContent = formatTemperature(a);
-    valueB.textContent = formatTemperature(b);
-
-    temperature.textContent = formatTemperature(midpoint);
-
-    deviation.textContent =
-        "Maximum deviation: " +
-        formatTemperature(maximumDeviation);
-
-}
-
-occupantA.addEventListener("input", updateTemperature);
-
-occupantB.addEventListener("input", updateTemperature);
-
-resetButton.addEventListener("click", function(){
-
-    occupantA.value = 20;
-    occupantB.value = 25;
-
-    updateTemperature();
-
-});
-
-updateTemperature();
-
-/* ACTIVE NAVIGATION */
-
-const sections = document.querySelectorAll("main section");
-
-const navigationLinks =
-    document.querySelectorAll(".navigation a");
-
-function updateNavigation(){
-
-    let currentSection = "";
-
-    sections.forEach(function(section){
-
-        const position =
-            section.getBoundingClientRect();
-
-        if(position.top <= 160){
-
-            currentSection = section.id;
+            if (section.getBoundingClientRect().top <= 150) {
+                current = section.id;
+            }
 
         }
 
-    });
+        if (
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 10
+        ) {
+            current = sections[sections.length - 1].id;
+        }
 
-    if(
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 5
-    ){
+        for (const link of links) {
 
-        currentSection = "work";
+            const active =
+                link.getAttribute("href") === "#" + current;
 
+            link.classList.toggle("active", active);
+
+            if (active) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+
+        }
+
+        ticking = false;
     }
 
-    navigationLinks.forEach(function(link){
+    window.addEventListener("scroll", function () {
 
-        const isActive =
-            link.getAttribute("href") ===
-            "#" + currentSection;
+        if (!ticking) {
 
-        link.classList.toggle("active", isActive);
-
-        if(isActive){
-
-            link.setAttribute("aria-current","location");
-
-        }else{
-
-            link.removeAttribute("aria-current");
+            window.requestAnimationFrame(updateNavigation);
+            ticking = true;
 
         }
 
-    });
+    }, { passive: true });
 
-}
+    window.addEventListener("resize", updateNavigation);
 
-window.addEventListener(
-    "scroll",
-    updateNavigation,
-    {passive:true}
-);
+    updateNavigation();
 
-window.addEventListener("resize",updateNavigation);
-
-updateNavigation();
+})();
 
 </script>
 
